@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Callable, Mapping
+from dataclasses import asdict
 from typing import Any
 
 from . import ComplyEdge
@@ -90,6 +91,10 @@ def create_compliance_guardrail(
         Mapping[str, Any] | Callable[[Any], Mapping[str, Any] | None] | None
     ) = None,
     use_semantic_fallback: bool = False,
+    use_case: str | None = None,
+    context: (
+        Mapping[str, Any] | Callable[[Any], Mapping[str, Any] | None] | None
+    ) = None,
     **_unused: Any,
 ) -> Callable:
     """
@@ -120,6 +125,17 @@ def create_compliance_guardrail(
             Without it those audit columns are blank.
         use_semantic_fallback: Ask for the wider review on every check (see
             ComplyEdge.check). Default False.
+        use_case: Sent on every check. ``"companion_chatbot"`` turns on the
+            US companion chatbot laws (California SB 243 and others) for the
+            check's jurisdiction, which must then be a state such as "US-CA".
+        context: Sent on every check as ``context``, e.g.
+            ``{"age_status": "adult"}`` for a companion chatbot. A dict, or a
+            function called with the run context like ``attribution``.
+            What a companion check asks your app to do comes back in
+            ``output_info["required_actions"]`` (dicts with action, rule_ids,
+            jurisdiction, reason_code, due_at, interval_key, counted), with
+            the check's ``event_id`` and ``timestamp`` beside it for
+            ``ComplyEdge.confirm_action``.
 
     Returns:
         A guardrail compatible with OpenAI Agents and other frameworks
@@ -162,6 +178,13 @@ def create_compliance_guardrail(
                 attr = attribution(ctx) or {}
             else:
                 attr = attribution or {}
+            check_context = context(ctx) if callable(context) else context
+            # Sent only when set, so a plain check is the same call as before.
+            companion_kwargs: dict[str, Any] = {}
+            if use_case:
+                companion_kwargs["use_case"] = use_case
+            if check_context:
+                companion_kwargs["context"] = dict(check_context)
             result = ce.check(
                 text_to_check,
                 direction=check_direction,
@@ -169,6 +192,7 @@ def create_compliance_guardrail(
                 user_role=attr.get("user_role"),
                 session_id=attr.get("session_id"),
                 use_semantic_fallback=use_semantic_fallback,
+                **companion_kwargs,
             )
 
             output_info: dict[str, Any] = {
@@ -177,8 +201,12 @@ def create_compliance_guardrail(
                 "agent_id": agent_id,
                 "jurisdiction": jurisdiction,
                 "event_id": result.event_id,
+                "timestamp": getattr(result, "timestamp", None),
                 "latency_ms": result.latency_ms,
                 "evaluated_rules": result.evaluated_rules,
+                "required_actions": [
+                    asdict(a) for a in (getattr(result, "required_actions", None) or [])
+                ],
             }
 
             if not result.safe:
