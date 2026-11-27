@@ -222,6 +222,7 @@ means unknown, never "adult":
 | `directed_to_minors`, `uses_prior_personal_memory`, `under_25`, `parent_linked`, `parent_changed_time_limit`, `fda_regulated_device`, `is_session_start` | `True` or `False` |
 | `parent_changed_memory_default`, `parent_changed_push_default`, `child_16_plus`, `memory_risk_guardrails`, `parent_disabled_access` (California child defaults) | `True` or `False` |
 | `ad_targeting` | `none`, `contextual`, `chat_personal_info`, `cross_context` |
+| `toy_audience` | `not_a_toy`, `children_12_and_under`, `children_13_to_15` (a range reaching 12 or younger is `children_12_and_under`). Another value reads `unknown` and returns the warning `toy_audience_invalid` |
 | `ny_art47_excluded`, `ny_art48_off_purpose_refused`, `wa_excluded`, `or_excluded` (your system is outside that state's law; left out means covered) | `True` or `False` |
 | `ny_art48_exempt_purpose` | `customer_service`, `efficiency_research_technical`, `internal` |
 | `session_started_at` | ISO 8601 time the session started |
@@ -234,7 +235,7 @@ The result carries four more fields:
 | `companion_assessment` | `"assessed"`, `"not_assessed"` or `"operator_asserted"` (you sent `operator_labels` in `context`, so the meaning check did not run); `None` on any other check. Not assessed is never a clean pass |
 | `companion_not_assessed_reason` | `plan`, `budget`, `unavailable`, `no_direction` or `no_session`; else `None` |
 | `companion_fallback` | `True` when ComplyEdge could not work out the actions: apply your own protocol to this message |
-| `companion_warnings` | Codes for what your requests show is wrong with the integration: `age_status_missing`, `session_start_changed`. Empty when nothing is. A warning never changes the actions |
+| `companion_warnings` | Codes for what your requests show is wrong with the integration: `age_status_missing`, `session_start_changed`, `toy_audience_invalid`. Empty when nothing is. A warning never changes the actions |
 | `required_actions` | List of `RequiredAction(action, rule_ids, jurisdiction, reason_code, due_at, interval_key, counted)` |
 
 After your app shows a notice, record it with `confirm_action`. Pass the

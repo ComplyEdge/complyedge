@@ -1,4 +1,4 @@
-# ComplyEdge: California Business and Professions Code §§ 22602, 21812, 21812.5 and 21813 (SB 243, SB 1119): companion chatbot duties
+# ComplyEdge: California Business and Professions Code §§ 22602, 21812, 21812.5, 21813 (SB 243, SB 1119) and 22604.5 (SB 867): companion chatbot duties and the toy ban
 #
 # An operator shall issue a clear and conspicuous notification that the
 # companion chatbot is artificially generated and not human where a
@@ -27,8 +27,8 @@
 # expresses self-harm or claims to be human is judged by the companion
 # meaning check before this pack is queried.
 #
-# Legal citation: Cal. Bus. & Prof. Code § 22602 (SB 243, Ch. 677, Stats. 2025; amended by SB 1119, Ch. 190, Stats. 2026); §§ 21811, 21812, 21812.5, 21813 (SB 1119, Ch. 190, Stats. 2026)
-# Effective: 2026-01-01 (§ 22602); § 22602(c) ends 2026-12-31 (deleted by SB 1119); 2027-07-01 (§§ 21812(e), 21812.5(d), 21813(b))
+# Legal citation: Cal. Bus. & Prof. Code § 22602 (SB 243, Ch. 677, Stats. 2025; amended by SB 1119, Ch. 190, Stats. 2026); §§ 21811, 21812, 21812.5, 21813 (SB 1119, Ch. 190, Stats. 2026); § 22604.5 (SB 867, Ch. 189, Stats. 2026)
+# Effective: 2026-01-01 (§ 22602); § 22602(c) ends 2026-12-31 (deleted by SB 1119); 2027-07-01 (§§ 21812(e), 21812.5(d), 21813(b)); 2027-01-01 to 2030-12-31 (§ 22604.5, repealed 2031-01-01)
 # Penalty: § 22602: civil action for injury in fact, the greater of actual damages or $1,000 per violation (§ 22605). §§ 21811-21813: public prosecutor civil penalty up to $5,000 per affected child per negligent violation, $15,000 per intentional violation; a child harmed by a violation of § 21812(d)(1)-(5), or a parent, may sue for actual damages (§ 21816)
 # Condition type: semantic
 # Enforcement layer: layer2
@@ -634,4 +634,33 @@ candidate contains h.entry(rid, leaves[rid], "preserve_conversation", "ca_21812_
 	rid := "us-ca-21812-5-preserve"
 	h.ca_child
 	h.anchor("parent_and_child_notified") != null
+}
+
+# ═════════════════════════════════════════════════════════════════════════════
+# us-ca-226045-toy
+# Provision URL: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22604.5
+# Provision: Cal. Bus. & Prof. Code § 22604.5
+# Status: review
+# Effective: 2027-01-01 to 2030-12-31 (§ 22604.5(b): in effect only until
+#   January 1, 2031)
+# Fires: the app declares toy_audience children_12_and_under or
+#   children_13_to_15 (§ 22601(g): a physical product designed, marketed, or
+#   manufactured for use in play by children under 16 years of age), any
+#   direction, any user. CE cannot tell whether a product is a toy; only the
+#   app can say so, and a missing or other value never fires. The section
+#   reaches "any person", so no scope flag applies.
+# Counted: false.
+# ═════════════════════════════════════════════════════════════════════════════
+leaves["us-ca-226045-toy"] := {
+	"jurisdiction": jur,
+	"effective_from": "2027-01-01",
+	"effective_to": "2030-12-31",
+	"citation": "Cal. Bus. & Prof. Code § 22604.5: (a) No person shall manufacture, sell, or exchange, possess with intent to sell or exchange, or expose or offer for sale or exchange to any retailer any toy that includes a companion chatbot. (b) This section shall remain in effect only until January 1, 2031, and as of that date is repealed.",
+}
+
+ca_toy_bands := {"children_12_and_under", "children_13_to_15"}
+
+candidate contains h.entry(rid, leaves[rid], "block_reply", "ca_226045_toy_companion_chatbot", h.check_ns, false) if {
+	rid := "us-ca-226045-toy"
+	h.ctx("toy_audience", "unknown") in ca_toy_bands
 }

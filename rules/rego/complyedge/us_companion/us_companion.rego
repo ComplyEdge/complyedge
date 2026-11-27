@@ -6,8 +6,8 @@
 # Aggregator carve-out (RULE_STANDARD.md §5.6): no legal condition of its own.
 #
 # Imported leaf files (each leaf individually subject to §5 sign-off):
-#   - us_companion.ca  (Cal. Bus. & Prof. Code §§ 22602, 21812)
-#   - us_companion.ny  (N.Y. Gen. Bus. Law Art. 47, Art. 48)
+#   - us_companion.ca  (Cal. Bus. & Prof. Code §§ 22602, 21812, 22604.5)
+#   - us_companion.ny  (N.Y. Gen. Bus. Law Art. 47, Art. 48, Art. 48 as added by ch. 416)
 #   - us_companion.wa  (Washington ch. 168, Laws of 2026)
 #   - us_companion.or  (Oregon Laws 2026, ch. 85)
 #

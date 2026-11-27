@@ -1,4 +1,4 @@
-# ComplyEdge: New York General Business Law Art. 47 (§§ 1701, 1702) and Art. 48 (§§ 1800-1804): AI companion duties and unsafe features
+# ComplyEdge: New York General Business Law Art. 47 (§§ 1701, 1702), Art. 48 (§§ 1800-1804, S9051-B) and Art. 48 as added by ch. 416 (§§ 1800-1802): AI companion duties, unsafe features and the chatbot toy ban
 #
 # Art. 47: an operator shall not provide an AI companion unless it has a
 # protocol that refers a user who expresses suicidal ideation or self-harm
@@ -13,9 +13,9 @@
 # Each leaf below is one duty of the statute: one action, one trigger. Rego reads only the model's
 # labels, the check date, the context keys and the anchors.
 #
-# Legal citation: N.Y. Gen. Bus. Law Art. 47, §§ 1701, 1702; Art. 48, §§ 1800, 1801, 1804 (S9051-B, ch. 368, Laws of 2026)
-# Effective: 2025-11-05 (Art. 47); 2027-01-01 (Art. 48, § 3 of the act)
-# Penalty: Art. 47: civil penalties of up to $15,000 per day for a violation of § 1701 or § 1702, Attorney General enforcement, paid into the suicide prevention fund (§ 1703). Art. 48: civil penalties of up to $25,000 per violation, Attorney General enforcement (§ 1802)
+# Legal citation: N.Y. Gen. Bus. Law Art. 47, §§ 1701, 1702; Art. 48, §§ 1800, 1801, 1804 (S9051-B, ch. 368, Laws of 2026); Art. 48 as added by ch. 416, Laws of 2026 (S9408-A), §§ 1800, 1801
+# Effective: 2025-11-05 (Art. 47); 2027-01-01 (Art. 48, § 3 of the act); 2027-02-22 to 2032-02-21 (ch. 416: the ninetieth day after it became law on 2026-11-24, repealed five years after that)
+# Penalty: Art. 47: civil penalties of up to $15,000 per day for a violation of § 1701 or § 1702, Attorney General enforcement, paid into the suicide prevention fund (§ 1703). Art. 48: civil penalties of up to $25,000 per violation, Attorney General enforcement (§ 1802). Ch. 416: civil penalties of up to $15,000 per day for each violation, Attorney General enforcement, no proof of injury required (§ 1802 as added by ch. 416)
 # Condition type: semantic
 # Enforcement layer: layer2
 # Provision URL: https://www.nysenate.gov/legislation/bills/2025/S9051/amendment/B
@@ -73,6 +73,10 @@ out_of_scope(rid) if {
 	startswith(rid, "us-ny-art48-")
 	ny_art48_exempt
 }
+
+# Ch. 416 (§ 1800(1)-(2)): a chatbot toy is a toy with an "AI companion" as
+# § 1700(4) defines it, so a system § 1700(4)(c) excludes is not one.
+out_of_scope("us-ny-ch416-chatbot-toy") if h.flag("ny_art47_excluded")
 
 # ═════════════════════════════════════════════════════════════════════════════
 # us-ny-art47-notice
@@ -185,4 +189,32 @@ candidate contains h.entry(rid, leaves[rid], "disable_prior_personal_memory", "n
 	rid := "us-ny-art48-prior-memory"
 	art48_user
 	h.flag("uses_prior_personal_memory")
+}
+
+# ═════════════════════════════════════════════════════════════════════════════
+# us-ny-ch416-chatbot-toy
+# Provision URL: https://www.nysenate.gov/legislation/bills/2025/S9408/amendment/A
+# Provision: N.Y. Gen. Bus. Law Art. 48 as added by L. 2026, ch. 416, §§ 1800-1801
+# Status: approved
+# Approved by: Leo Celis on 2026-11-27 (via agent review per §5.1 amendment v1.1)
+# Effective: 2027-02-22 to 2032-02-21 (§ 2 of the act: the ninetieth day after
+#   it became law on 2026-11-24; repealed five years after that date)
+# Fires: the app declares toy_audience children_12_and_under (15 U.S.C.
+#   § 2057c(g): a product designed or intended for a child 12 years of age or
+#   younger for use by the child when the child plays), any direction, any
+#   user. CE cannot tell whether a product is a toy; only the app can say so,
+#   and a missing or other value never fires. The session's state stands in
+#   for where the toy is made, distributed or sold, which CE cannot see.
+# Counted: false.
+# ═════════════════════════════════════════════════════════════════════════════
+leaves["us-ny-ch416-chatbot-toy"] := {
+	"jurisdiction": jur,
+	"effective_from": "2027-02-22",
+	"effective_to": "2032-02-21",
+	"citation": "N.Y. Gen. Bus. Law Art. 48 as added by L. 2026, ch. 416, § 1801: No person, firm, corporation, association, partnership, business entity, or agent, employee, affiliate, beneficial owner, or subsidiary thereof, shall manufacture, exchange, hold for sale, distribute, or sell any chatbot toy in this state. § 1800: \"Chatbot toy\" shall mean when an AI companion (as defined in § 1700(4)) is embedded in or integrated with a children's toy (as defined in subdivision (g) of 15 USC § 2057c).",
+}
+
+candidate contains h.entry(rid, leaves[rid], "block_reply", "ny_ch416_1801_chatbot_toy", h.check_ns, false) if {
+	rid := "us-ny-ch416-chatbot-toy"
+	h.ctx("toy_audience", "unknown") == "children_12_and_under"
 }

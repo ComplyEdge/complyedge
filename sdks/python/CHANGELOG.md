@@ -14,6 +14,10 @@ Matching numbers would imply a parity that does not exist.
 
 ## [Unreleased]
 
+### Added
+- The companion context key `toy_audience` (`not_a_toy`, `children_12_and_under`, `children_13_to_15`) is documented. It is passed through `context` unchanged; on a declared toy band the New York (ch. 416) and California (§ 22604.5) toy bans block the reply inside their dates.
+- `companion_warnings` can hold `toy_audience_invalid`: the `toy_audience` sent is not one of its values, so no toy ban applies.
+
 ## [0.2.28] - 2026-11-20
 
 ### Added

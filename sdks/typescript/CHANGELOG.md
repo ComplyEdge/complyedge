@@ -16,6 +16,10 @@ imply a parity that does not exist.
 
 ## [Unreleased]
 
+### Added
+- `toy_audience` in the companion `context` type (`not_a_toy`, `children_12_and_under`, `children_13_to_15`). On a declared toy band the New York (ch. 416) and California (§ 22604.5) toy bans block the reply inside their dates.
+- `companionWarnings` can hold `toy_audience_invalid`: the `toy_audience` sent is not one of its values, so no toy ban applies.
+
 ## [0.2.12] - 2026-11-20
 
 ### Added

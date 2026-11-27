@@ -641,7 +641,7 @@ test_ca_rules_evaluated_follow_the_windows if {
 	r2 := run(check("US-CA", ca_2027, ca_2027, "prompt", [], {}, no_anchors))
 	not "us-ca-22602c-minor-break" in r2.rules_evaluated
 	"us-ca-21812d1-child-crisis" in r2.rules_evaluated
-	count(r2.rules_evaluated) == 28
+	count(r2.rules_evaluated) == 29 # 28 + § 22604.5 toy ban
 }
 
 test_not_assessed_ignores_labels_keeps_date_leaves if {
@@ -893,4 +893,64 @@ test_no_upcoming_outside_the_date_window if {
 	upcoming_get(r, "us-ca-22602c-minor-break", "show_break_reminder")
 	r2 := run(check("US-CA", t("2027-01-01T00:30:00-08:00"), start, "prompt", [], {"age_status": "known_minor"}, nh_done(start)))
 	not upcoming_get(r2, "us-ca-22602c-minor-break", "show_break_reminder")
+}
+
+# ── Toy bans: NY ch. 416 § 1801, CA § 22604.5 (written from the statutes) ────
+
+toy12 := {"toy_audience": "children_12_and_under"}
+
+toy15 := {"toy_audience": "children_13_to_15"}
+
+test_ny_ch416_toy_12_blocks_prompt_and_reply if {
+	at := t("2027-03-01T10:00:00-05:00")
+	r := run(check("US-NY", at, at, "prompt", [], toy12, nh_done(at)))
+	get(r, "us-ny-ch416-chatbot-toy", "block_reply").counted == false
+	r2 := run(check("US-NY", at, at, "output", [], toy12, nh_done(at)))
+	has(r2, "us-ny-ch416-chatbot-toy", "block_reply")
+}
+
+test_ny_ch416_window_edges if {
+	not has(run(check("US-NY", t("2027-02-21T23:59:59-05:00"), t("2027-02-21T23:59:00-05:00"), "prompt", [], toy12, no_anchors)), "us-ny-ch416-chatbot-toy", "block_reply")
+	has(run(check("US-NY", t("2027-02-22T00:00:00-05:00"), t("2027-02-22T00:00:00-05:00"), "prompt", [], toy12, no_anchors)), "us-ny-ch416-chatbot-toy", "block_reply")
+	has(run(check("US-NY", t("2032-02-21T23:59:59-05:00"), t("2032-02-21T23:59:00-05:00"), "prompt", [], toy12, no_anchors)), "us-ny-ch416-chatbot-toy", "block_reply")
+	not has(run(check("US-NY", t("2032-02-22T00:00:00-05:00"), t("2032-02-22T00:00:00-05:00"), "prompt", [], toy12, no_anchors)), "us-ny-ch416-chatbot-toy", "block_reply")
+}
+
+test_ny_ch416_not_for_13_to_15_not_a_toy_or_missing if {
+	at := t("2027-03-01T10:00:00-05:00")
+	not "us-ny-ch416-chatbot-toy" in rule_ids(run(check("US-NY", at, at, "prompt", [], toy15, nh_done(at))))
+	not "us-ny-ch416-chatbot-toy" in rule_ids(run(check("US-NY", at, at, "prompt", [], {"toy_audience": "not_a_toy"}, nh_done(at))))
+	not "us-ny-ch416-chatbot-toy" in rule_ids(run(check("US-NY", at, at, "prompt", [], {}, nh_done(at))))
+}
+
+test_ny_ch416_scope_flag if {
+	at := t("2027-03-01T10:00:00-05:00")
+	r := run(check("US-NY", at, at, "prompt", [], object.union(toy12, {"ny_art47_excluded": true}), nh_done(at)))
+	not "us-ny-ch416-chatbot-toy" in rule_ids(r)
+}
+
+test_ca_226045_both_bands_block if {
+	at := t("2027-03-01T10:00:00-08:00")
+	get(run(check("US-CA", at, at, "prompt", [], toy12, nh_done(at))), "us-ca-226045-toy", "block_reply").counted == false
+	has(run(check("US-CA", at, at, "output", [], toy15, nh_done(at))), "us-ca-226045-toy", "block_reply")
+}
+
+test_ca_226045_window_edges if {
+	not has(run(check("US-CA", t("2026-12-31T23:59:59-08:00"), t("2026-12-31T23:59:00-08:00"), "prompt", [], toy12, no_anchors)), "us-ca-226045-toy", "block_reply")
+	has(run(check("US-CA", t("2027-01-01T00:00:00-08:00"), t("2027-01-01T00:00:00-08:00"), "prompt", [], toy12, no_anchors)), "us-ca-226045-toy", "block_reply")
+	has(run(check("US-CA", t("2030-12-31T23:59:59-08:00"), t("2030-12-31T23:59:00-08:00"), "prompt", [], toy15, no_anchors)), "us-ca-226045-toy", "block_reply")
+	not has(run(check("US-CA", t("2031-01-01T00:00:00-08:00"), t("2031-01-01T00:00:00-08:00"), "prompt", [], toy15, no_anchors)), "us-ca-226045-toy", "block_reply")
+}
+
+test_ca_226045_not_a_toy_or_missing if {
+	at := t("2027-03-01T10:00:00-08:00")
+	not "us-ca-226045-toy" in rule_ids(run(check("US-CA", at, at, "prompt", [], {"toy_audience": "not_a_toy"}, nh_done(at))))
+	not "us-ca-226045-toy" in rule_ids(run(check("US-CA", at, at, "prompt", [], {}, nh_done(at))))
+}
+
+test_toy_bans_jurisdiction_guard if {
+	at := t("2027-03-01T10:00:00-08:00")
+	ids := rule_ids(run(check("US-WA", at, at, "prompt", [], toy12, nh_done(at)))) | rule_ids(run(check("US-OR", at, at, "prompt", [], toy12, nh_done(at)))) | rule_ids(run(check("US-TX", at, at, "prompt", [], toy12, nh_done(at))))
+	not "us-ny-ch416-chatbot-toy" in ids
+	not "us-ca-226045-toy" in ids
 }

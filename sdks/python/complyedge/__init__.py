@@ -296,7 +296,7 @@ class ComplianceResult:
     # apply your own protocol to it.
     companion_fallback: bool = False
     # What your requests show is wrong with the integration: "age_status_missing",
-    # "session_start_changed". Never changes the decision or the actions.
+    # "session_start_changed", "toy_audience_invalid". Never changes the decision or the actions.
     companion_warnings: list[str] = field(default_factory=list)
     required_actions: list[RequiredAction] = field(default_factory=list)
     # Periodic notices (break reminder, repeated not-human notice) this session
@@ -843,7 +843,7 @@ class ComplyEdge:
                 given.
             context: Extra context sent with the check, such as the companion
                 keys (age_status, age_source, is_session_start,
-                session_started_at, minutes_today, ...). user_id, user_role
+                session_started_at, minutes_today, toy_audience, ...). user_id, user_role
                 and session_id given as arguments override the same keys here.
             companion_user_message: On a companion check with direction
                 "output" only: the user's last message before this reply, so
