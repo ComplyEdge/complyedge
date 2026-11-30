@@ -112,7 +112,7 @@ Not a static badge. Each project below is a ComplyEdge tenant that chose to show
 seal, and each seal is drawn from the real `/v1/check` calls it runs, so it changes as
 real enforcement happens.
 
-All six projects below are our own. ComplyEdge runs in production against our own code
+Both tenants below are our own, and every project in them is ours. ComplyEdge runs in production against our own code
 before we ask anyone else to run it against theirs. You choose the region
 when you create an account: EU (`https://eu.api.complyedge.io`, key prefix `ce_eu_`)
 or US (`https://api.complyedge.io`, key prefix `ce_`). The seals below use the US
@@ -127,23 +127,15 @@ storage, and GDPR allows transfers outside the EU with safeguards such as
 standard contractual clauses (Chapter V). Choose the region your own contracts
 or customers ask for.
 
-[![ADA AI Platform: runtime enforcement](https://api.complyedge.io/v1/public/badge/ada-content-tool.svg)](https://trust.complyedge.io/ada-content-tool)
-[![Cairn: runtime enforcement](https://api.complyedge.io/v1/public/badge/cairn.svg)](https://trust.complyedge.io/cairn)
-[![Epistemic Integrity Framework: runtime enforcement](https://api.complyedge.io/v1/public/badge/eif.svg)](https://trust.complyedge.io/eif)
-[![Horizon: runtime enforcement](https://api.complyedge.io/v1/public/badge/horizon.svg)](https://trust.complyedge.io/horizon)
-[![IVD Framework: runtime enforcement](https://api.complyedge.io/v1/public/badge/ivd.svg)](https://trust.complyedge.io/ivd)
+[![Leocelis.com: runtime enforcement](https://api.complyedge.io/v1/public/badge/leocelis.svg)](https://trust.complyedge.io/leocelis)
 [![InTheValley: runtime enforcement](https://api.complyedge.io/v1/public/badge/inthevalley.svg)](https://trust.complyedge.io/inthevalley)
 
-| Project | Live AI Trust Center |
-|---------|-----------------|
-| **ADA AI Platform** | [trust.complyedge.io/ada-content-tool](https://trust.complyedge.io/ada-content-tool) |
-| **Cairn** | [trust.complyedge.io/cairn](https://trust.complyedge.io/cairn) |
-| **Epistemic Integrity Framework** | [trust.complyedge.io/eif](https://trust.complyedge.io/eif) |
-| **Horizon Fidelity Monitor** | [trust.complyedge.io/horizon](https://trust.complyedge.io/horizon) |
-| **Intent-Verified Development Framework** | [trust.complyedge.io/ivd](https://trust.complyedge.io/ivd) |
-| **InTheValley LLC** | [trust.complyedge.io/inthevalley](https://trust.complyedge.io/inthevalley) |
+| Tenant | What reports to it | Live AI Trust Center |
+|--------|--------------------|-----------------|
+| **Leocelis.com** | IVD, Horizon, EIF and Cairn open-source servers, the Living Books | [trust.complyedge.io/leocelis](https://trust.complyedge.io/leocelis) |
+| **InTheValley LLC** | ADA agents, Second Look | [trust.complyedge.io/inthevalley](https://trust.complyedge.io/inthevalley) |
 
-Each AI Trust Center is generated from that project's real audit trail: enforcement status, check
+Each AI Trust Center is generated from that tenant's real audit trail, one agent_id per product: enforcement status, check
 volume, and the EU AI Act articles the rule set covers, which run on checks sent with an EU jurisdiction. (GitHub proxies and caches images, so the
 seals above can lag; the AI Trust Center is always current.)
 
