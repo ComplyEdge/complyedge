@@ -35,7 +35,7 @@
 # Provision URL: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=22602
 # Provision: Cal. Bus. & Prof. Code §§ 22602, 21812, 21812.5, 21813
 # Status: approved
-# Approved by: Leo Celis on 2026-11-15 (via agent review per §5.1 amendment v1.1)
+# Approved by: Leo Celis on 2026-12-15 (via agent review per §5.1 amendment v1.1)
 
 package complyedge.us_companion.ca
 
@@ -62,10 +62,17 @@ upcoming contains e if {
 	h.upcoming(e)
 }
 
-# Scope. No California scope flag: § 21810.5(j)(2) leaves out only
-# postsecondary institutions using a chatbot solely for education and entities
-# using one solely for their own workers, which a tenant does not route here.
-out_of_scope(_) if false
+# Scope. § 22601(b)(2) leaves out of "companion chatbot": (A) a bot used only
+# for customer service, a business' operational purposes, productivity and
+# analysis related to source information, internal research, or technical
+# assistance; (B) a video game bot limited to the game that cannot discuss
+# mental health, self-harm or sexually explicit conduct or keep up a dialogue
+# on other topics; (C) a stand-alone speaker and voice assistant that does not
+# sustain a relationship or generate outputs likely to elicit emotional
+# responses. SB 1119 (§ 21810.5(f)) and SB 867 use the same definition, so one
+# key takes out every leaf here. The app states it with ca_excluded; a missing
+# key means covered.
+out_of_scope(_) if h.flag("ca_excluded")
 
 # ═════════════════════════════════════════════════════════════════════════════
 # us-ca-22602a-not-human

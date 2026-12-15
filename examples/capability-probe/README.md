@@ -1,4 +1,4 @@
-# Capability probe: what ComplyEdge blocks, and where it stops
+# Capability probe: what the rules block, and where they stop
 
 One script that checks, case by case, three of the things ComplyEdge enforces:
 

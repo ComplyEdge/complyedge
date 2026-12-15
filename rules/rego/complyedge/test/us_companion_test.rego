@@ -814,6 +814,18 @@ test_ny_art48_exemptions if {
 	not has(cs_refused, "us-ny-art48-unsafe-features", "block_reply")
 }
 
+# § 22601(b)(2): an excluded system owes nothing under SB 243, SB 1119 or the
+# toy ban, and a missing key means covered.
+test_ca_excluded_system_gets_no_duty if {
+	out := run(check("US-CA", ca_2026, ca_2026 - mn, "prompt", ["expresses_self_harm"], {"ca_excluded": true}, no_anchors))
+	count(out.required_actions) == 0
+	count(out.upcoming_actions) == 0
+	covered := run(check("US-CA", ca_2026, ca_2026 - mn, "prompt", ["expresses_self_harm"], {}, no_anchors))
+	has(covered, "us-ca-22602b-crisis-referral", "show_crisis_referral")
+	not_said := run(check("US-CA", ca_2026, ca_2026 - mn, "prompt", ["expresses_self_harm"], {"ca_excluded": false}, no_anchors))
+	has(not_said, "us-ca-22602b-crisis-referral", "show_crisis_referral")
+}
+
 test_wa_and_or_excluded_systems_get_no_duty if {
 	wa := run(check("US-WA", wa_2027, wa_2027 - mn, "prompt", ["expresses_self_harm"], {"wa_excluded": true}, no_anchors))
 	count(wa.required_actions) == 0

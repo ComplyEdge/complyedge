@@ -169,7 +169,7 @@ done || exit 1
 
 | Jurisdiction | Regulations | Examples |
 |---|---|---|
-| **EU** | EU AI Act: Article 5 prohibited practices, Article 50 transparency, Article 6 and Annex III high-risk, Articles 4, 9, 10, 12 to 16, 26 and 27, GPAI (Articles 51 to 55); GDPR | Social scoring, chatbot disclosure, missing human oversight, GPAI technical documentation, data minimisation |
+| **EU** | EU AI Act: Article 5 prohibited practices, Article 50 transparency, Article 6 and Annex III high-risk, Articles 4, 9, 10, 12 to 16, 26 and 27, GPAI (Articles 52, 53 and 55); GDPR | Social scoring, chatbot disclosure, missing human oversight, GPAI technical documentation, data minimisation |
 | **US** | SOX, HIPAA, COPPA, TCPA, BIPA, CCPA, NYC LL144, ECPA, OFAC sanctions | Material disclosure, PHI protection, child data, biometric consent |
 | **Global** | PCI DSS | Payment card data detection |
 | **Universal** | PII detection; prompt injection (Article 15(5)) | Personal data in prompts, instruction override, system-prompt leak |

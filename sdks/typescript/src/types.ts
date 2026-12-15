@@ -86,6 +86,8 @@ export interface CompanionContext {
   ad_targeting?: "none" | "contextual" | "chat_personal_info" | "cross_context";
   /** Toy bans (NY ch. 416, CA § 22604.5): whether the companion runs in or with a children's toy, and for which ages. A range reaching 12 or younger is children_12_and_under. */
   toy_audience?: "not_a_toy" | "children_12_and_under" | "children_13_to_15";
+  /** Scope keys: true when your system is outside that state's definition. Left out means covered. */
+  ca_excluded?: boolean;
   ny_art47_excluded?: boolean;
   ny_art48_exempt_purpose?: "customer_service" | "efficiency_research_technical" | "internal";
   ny_art48_off_purpose_refused?: boolean;

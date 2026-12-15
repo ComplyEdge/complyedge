@@ -18,6 +18,13 @@ that does not exist.
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-15
+
+npm and PyPI. No code or rule change.
+
+### Fixed
+- README: the GPAI coverage line names the articles the bundled rules cover (52, 53 and 55), not the whole range 51 to 55.
+
 ## [2.2.2] - 2026-11-17
 
 npm and PyPI.
@@ -167,6 +174,7 @@ the source moved on. Published to restore the npm distribution.
 Released before this changelog existed. See the repository history.
 
 [Unreleased]: https://github.com/ComplyEdge/complyedge/commits/main/packages/trustlint
+[2.2.3]: https://www.npmjs.com/package/trustlint/v/2.2.3
 [2.2.2]: https://www.npmjs.com/package/trustlint/v/2.2.2
 [2.2.1]: https://www.npmjs.com/package/trustlint/v/2.2.1
 [2.2.0]: https://www.npmjs.com/package/trustlint/v/2.2.0

@@ -14,9 +14,16 @@ Matching numbers would imply a parity that does not exist.
 
 ## [Unreleased]
 
+## [0.2.29] - 2026-12-15
+
 ### Added
+- `create_compliance_guardrail` takes `use_case` and `context`, so an OpenAI Agents guardrail can run the US companion chatbot laws. `output_info` now also carries `timestamp` and `required_actions`, ready for `ComplyEdge.confirm_action`.
+- The companion context key `ca_excluded` is documented: true when your system is outside California's definition of a companion chatbot (§ 22601(b)(2)). Left out means covered.
 - The companion context key `toy_audience` (`not_a_toy`, `children_12_and_under`, `children_13_to_15`) is documented. It is passed through `context` unchanged; on a declared toy band the New York (ch. 416) and California (§ 22604.5) toy bans block the reply inside their dates.
 - `companion_warnings` can hold `toy_audience_invalid`: the `toy_audience` sent is not one of its values, so no toy ban applies.
+
+### Changed
+- README and package description say what is checked and recorded: the calls you send. The GPAI coverage line names the articles the rules cover (51, 52, 53 and 55).
 
 ## [0.2.28] - 2026-11-20
 
@@ -168,6 +175,7 @@ Matching numbers would imply a parity that does not exist.
   > `COMPLYEDGE_API_URL` > `region` / `COMPLYEDGE_REGION` > key prefix > US.
 
 [Unreleased]: https://github.com/ComplyEdge/complyedge/commits/main/sdks/python
+[0.2.29]: https://pypi.org/project/complyedge/0.2.29/
 [0.2.28]: https://pypi.org/project/complyedge/0.2.28/
 [0.2.27]: https://pypi.org/project/complyedge/0.2.27/
 [0.2.26]: https://pypi.org/project/complyedge/0.2.26/

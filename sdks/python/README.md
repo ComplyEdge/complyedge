@@ -1,6 +1,6 @@
 # ComplyEdge Python SDK
 
-The evidence AI laws ask for, collected on every AI call. Each call is checked against the law and logged, ready for your auditor. We never store the conversation. Rules today: the EU AI Act, US companion chatbot laws and prompt injection.
+The evidence AI laws ask for, collected on every AI call you check. Each call you send is checked against rules written from the law and logged, in a record you can export for your auditor. We never store the conversation. Rules today: the EU AI Act, US companion chatbot laws and prompt injection.
 
 ## Choose the Right Package
 
@@ -38,7 +38,7 @@ def my_agent(prompt):
     return llm.generate(prompt)  # every input and output checked
 ```
 
-That's it. Every input and output is checked against AI laws: with `jurisdiction="EU"`, the EU AI Act rule set (Article 5, Article 50, GPAI), plus prompt injection rules on every check. Every check gets a record with an `event_id`, the rules that fired (if any), a timestamp and a keyed hash of the text. A block by a rule also gets its legal citation. On a paid plan the injection check can also block when the month's model budget covers it, and that block names the law. A wider-review block does not cite an article. If that review is on and clears every hit, the request is allowed. `decision_context` is optional: without it every check still runs and is recorded, but the record does not meet ADCR class Record (see [Tell the record what only you know](#tell-the-record-what-only-you-know)). With the default fail mode, `open`, an API outage lets traffic through unchecked and unrecorded; set `COMPLYEDGE_FAIL_MODE=closed`, or pass `config=ComplianceConfig(fail_mode="closed")`, to raise `ComplianceUnavailableError` instead. Without an API key the decorator always runs the function unchecked.
+That's it. Every string input and output of the decorated function is checked against published rules written from AI laws: with `jurisdiction="EU"`, the EU AI Act rule set (Article 5, Article 50, GPAI), plus prompt injection rules on every check. Every check gets a record with an `event_id`, the rules that fired (if any), a timestamp and a keyed hash of the text. A block by a rule also gets its legal citation. On a paid plan the injection check can also block when the month's model budget covers it, and that block names the law. A wider-review block does not cite an article. If that review is on and clears every hit, the request is allowed. `decision_context` is optional: without it every check still runs and is recorded, but the record does not meet ADCR class Record (see [Tell the record what only you know](#tell-the-record-what-only-you-know)). With the default fail mode, `open`, an API outage lets traffic through unchecked and unrecorded; set `COMPLYEDGE_FAIL_MODE=closed`, or pass `config=ComplianceConfig(fail_mode="closed")`, to raise `ComplianceUnavailableError` instead. Without an API key the decorator always runs the function unchecked.
 
 Classifiers (`eu-ai-act-*` MCPs) score the *system*. ComplyEdge checks and records *this* prompt or output. Article 50 here is unlabeled or deceptive use, not C2PA watermarking.
 
@@ -65,7 +65,7 @@ The decorator reads your API key from the `COMPLYEDGE_API_KEY` environment varia
 
 | Value | What the phrase rules cover |
 |---|---|
-| `EU` | EU AI Act: Article 5 prohibited practices, plus Article 6 high-risk, Article 50 and GPAI (Articles 51 to 55) rules that fire on text describing a missing control; prompt-injection detection; personal data and secrets (citing GDPR). Any rule that fires blocks the call. |
+| `EU` | EU AI Act: Article 5 prohibited practices, plus Article 6 high-risk, Article 50 and GPAI (Articles 51, 52, 53 and 55) rules that fire on text describing a missing control; prompt-injection detection; personal data and secrets (citing GDPR). Any rule that fires returns a block, which the decorator raises. |
 | `US`, `US-*` | SEC Regulation FD selective disclosure + prompt-injection detection |
 
 On a paid plan, a clean pass then runs an injection check when the month's model budget covers it, which can block. The wider review runs only when you turn it on and that budget covers it.
@@ -223,7 +223,7 @@ means unknown, never "adult":
 | `parent_changed_memory_default`, `parent_changed_push_default`, `child_16_plus`, `memory_risk_guardrails`, `parent_disabled_access` (California child defaults) | `True` or `False` |
 | `ad_targeting` | `none`, `contextual`, `chat_personal_info`, `cross_context` |
 | `toy_audience` | `not_a_toy`, `children_12_and_under`, `children_13_to_15` (a range reaching 12 or younger is `children_12_and_under`). Another value reads `unknown` and returns the warning `toy_audience_invalid` |
-| `ny_art47_excluded`, `ny_art48_off_purpose_refused`, `wa_excluded`, `or_excluded` (your system is outside that state's law; left out means covered) | `True` or `False` |
+| `ca_excluded`, `ny_art47_excluded`, `ny_art48_off_purpose_refused`, `wa_excluded`, `or_excluded` (your system is outside that state's law; left out means covered) | `True` or `False` |
 | `ny_art48_exempt_purpose` | `customer_service`, `efficiency_research_technical`, `internal` |
 | `session_started_at` | ISO 8601 time the session started |
 | `minutes_today`, `referrals_this_session` | whole numbers |

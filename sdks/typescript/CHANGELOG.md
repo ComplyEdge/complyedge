@@ -16,9 +16,15 @@ imply a parity that does not exist.
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-15
+
 ### Added
+- `ca_excluded` in the companion `context` type: true when your system is outside California's definition of a companion chatbot (§ 22601(b)(2)). Left out means covered.
 - `toy_audience` in the companion `context` type (`not_a_toy`, `children_12_and_under`, `children_13_to_15`). On a declared toy band the New York (ch. 416) and California (§ 22604.5) toy bans block the reply inside their dates.
 - `companionWarnings` can hold `toy_audience_invalid`: the `toy_audience` sent is not one of its values, so no toy ban applies.
+
+### Changed
+- README and package description say what is checked and recorded: the calls you send.
 
 ## [0.2.12] - 2026-11-20
 
@@ -181,6 +187,7 @@ imply a parity that does not exist.
 Released before this changelog existed. See the repository history.
 
 [Unreleased]: https://github.com/ComplyEdge/complyedge/commits/main/sdks/typescript
+[0.2.13]: https://www.npmjs.com/package/@complyedge/sdk/v/0.2.13
 [0.2.12]: https://www.npmjs.com/package/@complyedge/sdk/v/0.2.12
 [0.2.11]: https://www.npmjs.com/package/@complyedge/sdk/v/0.2.11
 [0.2.10]: https://www.npmjs.com/package/@complyedge/sdk/v/0.2.10

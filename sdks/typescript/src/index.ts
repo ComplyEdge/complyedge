@@ -1,7 +1,7 @@
 /**
  * ComplyEdge TypeScript SDK
  *
- * The evidence AI laws ask for, collected on every AI call.
+ * The evidence AI laws ask for, collected on every AI call you check.
  *
  * @example
  * ```typescript
